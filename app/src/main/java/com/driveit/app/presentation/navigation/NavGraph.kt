@@ -8,8 +8,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.driveit.app.presentation.screens.home.HomeScreen
 import com.driveit.app.presentation.screens.vehicles.VehiclesScreen
+import com.driveit.app.presentation.screens.vehicles.VehicleFormScreen
 import com.driveit.app.presentation.screens.transactions.TransactionsScreen
+import com.driveit.app.presentation.screens.transactions.TransactionFormScreen
 import com.driveit.app.presentation.screens.refueling.RefuelingScreen
+import com.driveit.app.presentation.screens.refueling.RefuelingFormScreen
 import com.driveit.app.presentation.screens.reports.ReportsScreen
 
 @Composable
@@ -33,11 +36,26 @@ fun NavGraph(
             VehiclesScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onVehicleClick = { vehicleId ->
-                    navController.navigate(Screen.VehicleDetail.createRoute(vehicleId))
+                    // TODO: Navigate to detail when implemented
                 },
                 onAddVehicle = {
                     navController.navigate(Screen.VehicleForm.createRoute())
                 }
+            )
+        }
+        
+        composable(
+            route = Screen.VehicleForm.route,
+            arguments = listOf(navArgument("vehicleId") { 
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            })
+        ) { backStackEntry ->
+            val vehicleId = backStackEntry.arguments?.getString("vehicleId")
+            VehicleFormScreen(
+                vehicleId = vehicleId,
+                onNavigateBack = { navController.popBackStack() }
             )
         }
         
@@ -50,12 +68,42 @@ fun NavGraph(
             )
         }
         
+        composable(
+            route = Screen.TransactionForm.route,
+            arguments = listOf(navArgument("transactionId") { 
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            })
+        ) { backStackEntry ->
+            val transactionId = backStackEntry.arguments?.getString("transactionId")
+            TransactionFormScreen(
+                transactionId = transactionId,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        
         composable(Screen.Refueling.route) {
             RefuelingScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onAddRefueling = {
                     navController.navigate(Screen.RefuelingForm.createRoute())
                 }
+            )
+        }
+        
+        composable(
+            route = Screen.RefuelingForm.route,
+            arguments = listOf(navArgument("refuelingId") { 
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            })
+        ) { backStackEntry ->
+            val refuelingId = backStackEntry.arguments?.getString("refuelingId")
+            RefuelingFormScreen(
+                refuelingId = refuelingId,
+                onNavigateBack = { navController.popBackStack() }
             )
         }
         
